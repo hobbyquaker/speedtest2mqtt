@@ -8,7 +8,10 @@ MQTT. One of the `xyz2mqtt` adapters by the same author: all follow the
 [mqtt-interfaces-core](https://github.com/hobbyquaker/mqtt-interfaces-core)
 (`../mqtt-interfaces-core` when checked out next to this repo — generic fixes go there; its README
 is the complete guide to building an adapter). Consistency with the core's conventions and with
-govee2mqtt / wiim2mqtt / cul2mqtt is a hard requirement.
+govee2mqtt / wiim2mqtt / cul2mqtt is a hard requirement. The roadmap — the design notes behind 2.0
+(backend comparison, the CLI backend), the decisions S-1…S-6 and the open questions OQ-S1…OQ-S3 —
+is kept in the maintainer's agents repository, checked out next to this one as
+`../she-agent/roadmap-items/speedtest2mqtt/`.
 
 **A test runs only on `<name>/set/run`, never on a timer and never at start-up.** This is a
 deliberate constraint, not an omission: a speedtest saturates the line for ~30 s and skews every
