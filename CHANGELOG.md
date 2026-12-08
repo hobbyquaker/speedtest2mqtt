@@ -1,5 +1,22 @@
 # Changelog
 
+## 2.0.1
+
+### Fixed
+
+- **Home Assistant refused the whole device** with "Invalid MQTT device discovery payload … not a
+  valid option at 'availability[0].availability_template'" and created none of its entities. The
+  availability entry of the discovery payload carried `avty_tpl`, which Home Assistant does not
+  allow inside an availability list; mqtt-interfaces-core fixed that in 0.15.2, but 2.0.0 and its
+  Docker image were locked to 0.15.0. speedtest2mqtt now requires mqtt-interfaces-core `^0.18.0`,
+  and the Docker image is rebuilt with it. A test checks that the availability entries carry
+  `val_tpl` and never `avty_tpl`.
+
+### Changed
+
+- With mqtt-interfaces-core 0.18 the default state template renders a JSON boolean as
+  `true` / `false`; the sensors of this adapter publish numbers and strings and are not affected.
+
 ## 2.0.0
 
 Complete rewrite on [mqtt-interfaces-core](https://github.com/hobbyquaker/mqtt-interfaces-core),

@@ -1,6 +1,6 @@
 {
   "name": "speedtest2mqtt",
-  "version": "2.0.0",
+  "version": "2.0.1",
   "description": "Interface between internet speed tests and MQTT",
   "type": "module",
   "main": "index.js",
@@ -57,7 +57,7 @@
     "serviceExtra": []
   },
   "dependencies": {
-    "mqtt-interfaces-core": "^0.15.0",
+    "mqtt-interfaces-core": "^0.18.0",
     "universal-speedtest": "^3.0.0"
   },
   "devDependencies": {
