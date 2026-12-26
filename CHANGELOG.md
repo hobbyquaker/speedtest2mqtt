@@ -1,5 +1,27 @@
 # Changelog
 
+## 2.0.2
+
+### Security
+
+- **`ws` 8.23.4, `fast-xml-parser` 5.12.2 and `ip-address` 10.7.8 in the Docker image.** The versions
+  locked until now have known vulnerabilities; the one rated high is memory exhaustion in `ws` through
+  unbounded automatic pong responses
+  ([GHSA-37g9-w4hg-h9qr](https://github.com/advisories/GHSA-37g9-w4hg-h9qr)). The default backend
+  (`universal-speedtest`) uses `ws` for its connection to the speedtest server and
+  `fast-xml-parser` for the configuration it fetches from speedtest.net; the MQTT client uses `ws` only when the
+  broker URL is `ws://` or `wss://`, and `ip-address` only behind a SOCKS proxy.
+
+### Known
+
+- **An installation from npm keeps `fast-xml-parser` 4.x**, and `npm audit` reports it there as
+  moderate ([GHSA-7cfw-w2rf-f3jc](https://github.com/advisories/GHSA-7cfw-w2rf-f3jc), a very long,
+  malformed document stalls the XML check). `universal-speedtest` 3.0.0, its newest version, asks for 4.x, and
+  the override in this package's `package.json` applies only to the Docker image and to a checkout. The document in question comes from
+  speedtest.net. `ws` and `ip-address` do resolve to the fixed versions from npm.
+
+Nothing else changes: no topic, payload or option.
+
 ## 2.0.1
 
 ### Fixed
